@@ -4,6 +4,12 @@ You are handed a revised version of a paper you refereed, with no changelog.
 `pdfdiff` takes the two PDFs and shows you what moved, what was edited, and
 where to look in the new version.
 
+Open `index.html` for a short introduction and an interactive example using the
+PDFs in `example/`. To publish it at
+<https://sebawild.github.io/paperdiff/>, select **Settings → Pages → Deploy from
+a branch**, with branch `gh-pages` and folder `/ (root)`. Subsequent changes
+pushed to `gh-pages` will be published there.
+
 The baseline it replaces:
 
     meld <(pdftotext -layout a.pdf /dev/stdout) <(pdftotext -layout b.pdf /dev/stdout)
