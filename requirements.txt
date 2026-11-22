@@ -1,0 +1,10 @@
+# core
+pymupdf>=1.24        # rasterising + text layer with boxes (fast, no external binary)
+pillow>=10           # image scaling for signatures and report crops
+numpy>=1.24          # projection profiles, similarity matrices, alignment DP
+
+# optional
+pytesseract>=0.3     # only needed for PDFs without a text layer (needs the tesseract binary)
+pdfplumber>=0.11     # fallback text extraction if pymupdf is unavailable
+# poppler-utils (pdftotext/pdftoppm) is an optional fallback renderer
+# python3-tk is only needed for --ui tk
