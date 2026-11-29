@@ -1,10 +1,13 @@
-# pdfdiff — what changed between two versions of a paper
+# pdfdiff — compare two versions of a paper
 
-You are handed a revised version of a paper you refereed, with no changelog.
-`pdfdiff` takes the two PDFs and shows you what moved, what was edited, and
-where to look in the new version.
+`pdfdiff` is a paragraph-picture based diff for two PDFs. In text mode, it
+computes paragraph similarity from text extracted from the PDFs and displays
+each paragraph beside an image from the PDF. Visual mode compares paragraph
+images. Paragraphs are marked as added, removed, edited, moved, or unchanged.
 
-The baseline it replaces:
+Created with Claude.
+
+For comparison, a line-based text diff can be made with:
 
     meld <(pdftotext -layout a.pdf /dev/stdout) <(pdftotext -layout b.pdf /dev/stdout)
 
@@ -22,17 +25,13 @@ line break shifts.
 stream, never lines, so reflow, different column widths, different hyphenation
 and different page breaks are invisible to it. Use it for preprint vs
 publisher version. Output is a meld-style two-pane view with word-level
-highlighting, and every changed paragraph carries a picture of itself as it
-appears in the PDF, plus its page and coordinates — that is the "quickly locate
-the different places in the PDF" part.
+highlighting. Every changed paragraph includes an image from the PDF, its page,
+and its coordinates.
 
 **`--mode visual`** compares the paragraph rectangles as images. Use it for
 same-layout revisions (arXiv v1 vs v2), where it catches things the text layer
 cannot: a redrawn figure, a changed font, a formula whose symbols moved. It is
 the wrong tool across a re-typeset — see the calibration numbers below.
-
-Both modes produce the same shape of output — a list of aligned rows — so they
-feel like one tool with a switch.
 
 ## How it works
 

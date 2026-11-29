@@ -163,68 +163,78 @@ def build_model(a: Document, b: Document, pairs: List[Pair], stats: dict,
 
 CSS = """
 :root{
-  --bg:#f5f5f2; --pane:#fff; --ink:#1b1b1a; --dim:#6b6b66; --rule:#dcdcd6;
-  --add:#1f7a3d; --add-bg:#dcf3e3; --del:#a8241f; --del-bg:#fbe1df;
-  --mov:#6a3fb5; --mov-bg:#ece3fb;
+  --bg:#F5EBD9; --pane:#faf6ed; --pane-2:#fcf9f3; --controls:#ecddc5;
+  --ink:#46433A; --ink-strong:#38362e; --dim:#6b675c;
+  --rule:#b9a793; --rule-soft:#d4c5b4; --rule-strong:#9c866d;
+  --accent:#902015; --accent-dark:#6d180f; --accent-soft:#c28577;
+  --add:#4a7c3f; --add-bg:#e7efe2;
+  --del:#902015; --del-bg:#f3e2dd;
+  --mov:#2a6a63; --mov-bg:#e2ece9;
+  --changed:#b07d18; --changed-bg:#f7eedc;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
-  --text:"Iowan Old Style",Charter,Georgia,"Times New Roman",serif;
+  --sans:Optima,"URW Classico",system-ui,sans-serif;
+  --text:texgyrepagella,Palatino,"Palatino Linotype","URWPalladio L",serif;
   --cz:1;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:13px;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:13px;
   display:flex;flex-direction:column;overflow:hidden}
 header{background:var(--pane);border-bottom:1px solid var(--rule);padding:6px 12px;
   display:flex;gap:14px;align-items:center;flex-wrap:wrap;flex:0 0 auto}
-header h1{font-size:13px;margin:0;font-weight:700;letter-spacing:.03em}
+.brand{display:flex;flex-direction:column;gap:2px}
+header h1{font-family:var(--sans);font-size:16px;margin:0;font-weight:700;
+  letter-spacing:.05em;color:var(--accent)}
+.tagline{font-family:var(--sans);font-size:10px;color:var(--dim);max-width:290px}
 .files{color:var(--dim);display:flex;gap:12px;min-width:0}
 .files span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:20vw}
 .files b{color:var(--ink)}
 .grp{display:flex;gap:4px;align-items:center}
-.grp>label{color:var(--dim);margin-right:2px}
-button,.tog{font:inherit;background:var(--pane);border:1px solid var(--rule);border-radius:4px;
+.grp>label{font-family:var(--sans);color:var(--dim);margin-right:2px}
+button,.tog{font:inherit;font-family:var(--sans);background:var(--pane);
+  border:1px solid var(--rule-soft);border-radius:4px;
   padding:2px 8px;cursor:pointer;color:var(--ink);user-select:none}
-button:hover,.tog:hover{background:#eeeeea}
-button:focus-visible,.tog:focus-visible{outline:2px solid var(--mov);outline-offset:1px}
+button:hover,.tog:hover{background:var(--pane-2);border-color:var(--rule-strong)}
+button:focus-visible,.tog:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .tog[aria-pressed="false"]{opacity:.42;text-decoration:line-through}
-.tog.s-changed[aria-pressed="true"]{background:#fdf6e3;border-color:#e2c168}
-.tog.s-inserted[aria-pressed="true"]{background:var(--add-bg);border-color:#9ed4b2}
-.tog.s-deleted[aria-pressed="true"]{background:var(--del-bg);border-color:#e6b1ad}
-.tog.s-moved[aria-pressed="true"]{background:var(--mov-bg);border-color:#c3adea}
-input[type=range]{width:110px;vertical-align:middle}
+.tog.s-changed[aria-pressed="true"]{background:var(--changed-bg);border-color:#d5bd85}
+.tog.s-inserted[aria-pressed="true"]{background:var(--add-bg);border-color:#a9bb9e}
+.tog.s-deleted[aria-pressed="true"]{background:var(--del-bg);border-color:#cba69b}
+.tog.s-moved[aria-pressed="true"]{background:var(--mov-bg);border-color:#9cb8b2}
+input[type=range]{width:110px;vertical-align:middle;accent-color:var(--accent)}
 input[type=text]{font:inherit;font-size:12px;width:96px;padding:2px 5px;border:1px solid var(--rule);
   border-radius:4px;background:var(--pane);color:var(--ink)}
 .spacer{margin-left:auto}
 #body{flex:1 1 auto;display:flex;min-height:0}
-.side{flex:0 0 auto;overflow-y:auto;background:#ecece7;border-right:1px solid var(--rule);
+.side{flex:0 0 auto;overflow-y:auto;background:var(--controls);border-right:1px solid var(--rule);
   padding:6px;display:flex;flex-direction:column;gap:6px;align-items:center}
 .side.right{border-right:0;border-left:1px solid var(--rule)}
 .side.off{display:none}
 .pg{position:relative;cursor:pointer;line-height:0;border:1px solid var(--rule);background:#fff}
 .pg img{display:block;width:100%}
-.pg.cur{outline:2px solid var(--mov)}
+.pg.cur{outline:2px solid var(--accent)}
 .pg .n{position:absolute;top:1px;left:2px;font-size:9px;color:var(--dim);
   background:rgba(255,255,255,.8);padding:0 2px;border-radius:2px;line-height:1.4}
-.pg .hl{position:absolute;background:rgba(106,63,181,.25);outline:1px solid var(--mov);
+.pg .hl{position:absolute;background:rgba(144,32,21,.22);outline:1px solid var(--accent);
   pointer-events:none}
 main{flex:1 1 auto;overflow-y:auto;padding:6px 8px 50vh}
 .row{display:flex;align-items:stretch;margin:3px 0;scroll-margin-top:12px}
-.cell{flex:1 1 0;min-width:0;background:var(--pane);border:1px solid var(--rule);
+.cell{flex:1 1 0;min-width:0;background:var(--pane);border:1px solid var(--rule-soft);
   padding:6px 9px;font-family:var(--text);font-size:14px;line-height:1.45}
-.cell.empty{background:repeating-linear-gradient(135deg,#fafaf7,#fafaf7 6px,#f1f1ec 6px,#f1f1ec 12px);
+.cell.empty{background:repeating-linear-gradient(135deg,#faf6ed,#faf6ed 6px,#f1e7d6 6px,#f1e7d6 12px);
   border-style:dashed}
 .gut{flex:0 0 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   color:var(--dim);font-size:11px;user-select:none;gap:3px}
 .gut .m{cursor:pointer;border:1px solid transparent;border-radius:3px;padding:0 3px;font-size:11px}
 .gut .m:hover{border-color:var(--rule);background:var(--pane);color:var(--mov)}
 .row[data-s="equal"] .cell{opacity:.6}
-.row[data-s="changed"] .cell{border-color:#e2c168;background:#fffdf6}
-.row[data-s="inserted"] .cell:last-child{border-color:#9ed4b2;background:#f4fbf6}
-.row[data-s="deleted"] .cell:first-child{border-color:#e6b1ad;background:#fdf5f4}
-.row[data-s="moved"] .cell{border-color:#c3adea;background:#faf7ff}
-.row.sel .cell{box-shadow:0 0 0 2px var(--mov) inset}
+.row[data-s="changed"] .cell{border-color:#d5bd85;background:#fcf7ed}
+.row[data-s="inserted"] .cell:last-child{border-color:#a9bb9e;background:#f3f6ef}
+.row[data-s="deleted"] .cell:first-child{border-color:#cba69b;background:#faf1ee}
+.row[data-s="moved"] .cell{border-color:#9cb8b2;background:#f1f6f4}
+.row.sel .cell{box-shadow:0 0 0 2px var(--accent) inset}
 .row.merged .gut{color:var(--mov);font-weight:700}
-ins{background:var(--add-bg);color:var(--add);text-decoration:none;border-radius:2px;padding:0 1px}
+ins{background:var(--add-bg);color:#355d33;text-decoration:none;border-radius:2px;padding:0 1px}
 del{background:var(--del-bg);color:var(--del);text-decoration:line-through;border-radius:2px;padding:0 1px}
 .meta{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:3px}
 .meta .mv{color:var(--mov);font-weight:600}
@@ -234,7 +244,8 @@ del{background:var(--del-bg);color:var(--del);text-decoration:line-through;borde
 .nocrop{color:var(--dim);font-style:italic;font-size:11px}
 footer{flex:0 0 auto;background:var(--pane);border-top:1px solid var(--rule);padding:4px 12px;
   color:var(--dim);font-size:11px;display:flex;gap:14px;flex-wrap:wrap}
-kbd{border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 4px}
+kbd{font-family:var(--mono);border:1px solid var(--rule);border-bottom-width:2px;
+  border-radius:3px;padding:0 4px;background:var(--pane-2)}
 """
 
 # --------------------------------------------------------------------------
@@ -791,6 +802,12 @@ def build_html(a: Document, b: Document, pairs: List[Pair],
     if td is not None:
         words = (f'<span>words <b>{stats["words_a"]}</b>/<b>{stats["words_b"]}</b> '
                  f'&middot; <b>{100 * stats["changed_fraction"]:.1f}%</b> touched</span>')
+    description = (
+        "Text mode: paragraph similarity uses text extracted from the PDFs; "
+        "each paragraph is shown with its PDF image."
+        if opt.mode == "text" else
+        "Visual mode: compares paragraph images."
+    )
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -798,7 +815,7 @@ def build_html(a: Document, b: Document, pairs: List[Pair],
 <title>pdfdiff &mdash; {html.escape(os.path.basename(a.path))} vs {html.escape(os.path.basename(b.path))}</title>
 <style>{CSS}</style></head><body>
 <header>
-  <h1>pdfdiff</h1>
+  <div class="brand"><h1>pdfdiff</h1><div class="tagline">{description}</div></div>
   <div class="files">
     <span title="{html.escape(a.path)}"><b>A</b> {html.escape(os.path.basename(a.path))}</span>
     <span title="{html.escape(b.path)}"><b>B</b> {html.escape(os.path.basename(b.path))}</span>
@@ -846,6 +863,7 @@ def build_html(a: Document, b: Document, pairs: List[Pair],
   {words}
   <span><kbd>n</kbd>/<kbd>p</kbd> next / previous</span>
   <span><kbd>m</kbd> merge with the row below, <kbd>u</kbd> undo, <kbd>a</kbd> auto-merge &mdash; the word diff is recomputed</span>
+  <span>Created with Claude.</span>
 </footer>
 <script type="application/json" id="model">{payload}</script>
 <script>{JS}</script></body></html>"""
