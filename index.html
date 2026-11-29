@@ -3,112 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="See what changed between two versions of a paper with pdfdiff.">
-  <title>pdfdiff — see what changed</title>
+  <meta name="description" content="pdfdiff compares two PDF versions of a paper paragraph by paragraph, using the text extracted from the PDFs, and shows each paragraph next to its picture from the PDF.">
+  <meta name="theme-color" content="#F5EBD9">
+  <title>pdfdiff · compare two versions of a paper</title>
+  <link rel="icon" href="https://www.wild-inter.net/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="https://www.wild-inter.net/fonts/pagella/stylesheet.css">
+  <link rel="stylesheet" href="https://www.wild-inter.net/fonts/epigrafica/stylesheet.css">
   <link rel="stylesheet" href="style.css">
+  <script data-goatcounter="https://wild-inter-net.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
   <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="pdfdiff home"><span class="brand-mark">p<span>.</span></span> pdfdiff</a>
-      <nav aria-label="Main navigation">
-        <a href="#example">Live example</a>
-        <a href="#getting-started">Get started</a>
-        <a class="nav-github" href="https://github.com/sebawild/paperdiff">GitHub <span aria-hidden="true">↗</span></a>
+    <div class="wrapper">
+      <a class="site-title" href="https://www.wild-inter.net/">
+        <img class="site-mark" src="https://www.wild-inter.net/assets/two-pivots.svg" alt="" width="100" height="100" aria-hidden="true">
+        <span class="site-wordmark">
+          <span class="site-name">Sebastian Wild</span>
+          <span class="site-tagline">Algorithms Group &middot; Universität Marburg</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="page-link" href="https://www.wild-inter.net/research/">Research</a>
+        <a class="page-link" href="https://www.wild-inter.net/teaching/">Teaching</a>
+        <a class="page-link" href="https://www.wild-inter.net/posts/">Blog</a>
+        <a class="page-link" href="https://www.wild-inter.net/about/">About</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> A clearer view of revisions</p>
-        <h1>Two PDFs.<br><em>One clear diff.</em></h1>
-        <p class="hero-description">You are handed a revised paper with no changelog. Given the two PDFs, pdfdiff shows you what moved, what was edited, and where to look in the new version.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#example">Explore the example <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="https://github.com/sebawild/paperdiff">View on GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-note"><span class="status-dot"></span> Open source <span class="note-divider">/</span> Runs locally <span class="note-divider">/</span> No server needed</div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-label art-label-top"><span>01</span> ORIGINAL</div>
-        <div class="paper paper-back">
-          <div class="paper-heading"></div>
-          <div class="paper-subheading"></div>
-          <div class="paper-lines">
-            <i></i><i></i><i></i><i class="short"></i>
-            <i></i><i class="removed"></i><i class="removed medium"></i><i></i>
-            <i class="short"></i><i></i><i></i><i class="medium"></i>
-          </div>
-          <div class="paper-number">01</div>
-        </div>
-        <div class="paper paper-front">
-          <div class="paper-heading"></div>
-          <div class="paper-subheading"></div>
-          <div class="paper-lines">
-            <i></i><i></i><i></i><i class="short"></i>
-            <i></i><i class="added"></i><i class="added medium"></i><i></i>
-            <i class="short"></i><i></i><i></i><i class="medium"></i>
-          </div>
-          <div class="paper-number">02</div>
-        </div>
-        <div class="art-label art-label-bottom"><span>02</span> REVISED</div>
-        <div class="art-badge"><span>✳</span> THE DETAILS,<br>IN FOCUS.</div>
-      </div>
-    </section>
+  <main id="content" class="page-content">
+    <div class="wrapper">
+      <p class="kicker">Software</p>
+      <h1 class="page-title">pdfdiff</h1>
+      <p class="subtitle">Compare two versions of a paper, given only the two PDFs.</p>
 
-    <section class="benefits" aria-label="How pdfdiff helps">
-      <div class="wrap benefits-grid">
-        <div><span class="benefit-number">01 /</span><h2>Beyond line breaks</h2><p>Compare words instead of lines, even when the layout or page breaks change.</p></div>
-        <div><span class="benefit-number">02 /</span><h2>Find it on the page</h2><p>See highlighted edits alongside crops and page locations from the original PDFs.</p></div>
-        <div><span class="benefit-number">03 /</span><h2>Keep the context</h2><p>Spot added, removed, edited and moved passages in an interactive report.</p></div>
-      </div>
-    </section>
+      <p class="tool-links">
+        <a href="https://github.com/sebawild/paperdiff">Source on GitHub</a>
+        <span aria-hidden="true">⋅</span>
+        <a href="https://github.com/sebawild/paperdiff#readme">Documentation</a>
+        <span aria-hidden="true">⋅</span>
+        <a href="#example">Example report</a>
+        <span aria-hidden="true">⋅</span>
+        <a href="https://github.com/sebawild/paperdiff/blob/main/LICENSE">MIT License</a>
+      </p>
 
-    <section class="example-section wrap" id="example">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> See it in action</p>
-          <h2>A real paper, <em>two versions.</em></h2>
-        </div>
-        <p>This text-mode report compares the two PDFs included in the repository. Try the filters, page maps and navigation for yourself.</p>
-      </div>
-      <div class="example-bar">
-        <div class="example-title"><span class="live-dot"></span> INTERACTIVE EXAMPLE <span class="example-separator">/</span> TEXT MODE</div>
-        <a href="example/pdfdiff-LIPIcs.ESA.2018.63-vs-1805.04154v1-text.html">Open full screen <span aria-hidden="true">↗</span></a>
-      </div>
+      <p>
+        pdfdiff is a paragraph-picture based diff for two PDFs.
+        It cuts every page into paragraph rectangles,
+        takes the words of each paragraph from the text layer of the PDF,
+        and aligns the paragraphs of the two versions by the similarity of their text.
+        The report shows each pair of paragraphs with a word-level diff,
+        next to the picture of the paragraph cropped from the PDF and its page number.
+        Paragraphs are marked as added, removed, edited, moved, or unchanged.
+      </p>
+      <p>
+        Since the comparison is on words, not lines,
+        reflowed text, different column widths, and different page breaks
+        do not show up as changes.
+        That makes it usable for a preprint against the publisher’s version,
+        where a line-based diff of <code>pdftotext</code> output fails.
+      </p>
+      <p class="note">pdfdiff was created with Claude.</p>
+
+      <h2 id="example">Example</h2>
+      <p>
+        The text-mode report below compares the LIPIcs version of an ESA&nbsp;2018 paper
+        with its arXiv preprint; both PDFs are in the repository.
+        Filters, page maps, and keyboard navigation work in the embedded view;
+        a larger window helps.
+      </p>
+    </div>
+
+    <figure class="report">
       <div class="report-frame">
-        <iframe title="Interactive pdfdiff example comparing two versions of a paper" src="example/pdfdiff-LIPIcs.ESA.2018.63-vs-1805.04154v1-text.html" loading="lazy"></iframe>
+        <iframe title="pdfdiff report: LIPIcs.ESA.2018.63 vs arXiv 1805.04154v1" src="example/pdfdiff-LIPIcs.ESA.2018.63-vs-1805.04154v1-text.html" loading="lazy"></iframe>
       </div>
-      <div class="example-caption">
-        <p><span>THE INPUTS</span> <a href="example/LIPIcs.ESA.2018.63.pdf">LIPIcs.ESA.2018.63.pdf ↗</a> <span class="caption-vs">vs</span> <a href="example/1805.04154v1.pdf">1805.04154v1.pdf ↗</a></p>
-        <p>Best explored on a larger screen.</p>
-      </div>
-    </section>
+      <figcaption>
+        Inputs: <a href="example/LIPIcs.ESA.2018.63.pdf">LIPIcs.ESA.2018.63.pdf</a>
+        vs <a href="example/1805.04154v1.pdf">1805.04154v1.pdf</a>
+        <span aria-hidden="true">⋅</span>
+        <a href="example/pdfdiff-LIPIcs.ESA.2018.63-vs-1805.04154v1-text.html">open report in its own window</a>
+      </figcaption>
+    </figure>
 
-    <section class="start-section" id="getting-started">
-      <div class="wrap start-grid">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> Make your own comparison</p>
-          <h2>From PDFs to<br><em>perspective.</em></h2>
-          <p>Run pdfdiff locally to create a self-contained HTML report you can open in your browser and share.</p>
-          <a class="text-link" href="https://github.com/sebawild/paperdiff#readme">Read the documentation <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="terminal">
-          <div class="terminal-top"><span><i></i><i></i><i></i></span> TERMINAL <span>PDFDIFF / QUICK START</span></div>
-          <div class="terminal-body">
-            <p><span># Get the code and install dependencies</span><br><b>$</b> git clone https://github.com/sebawild/paperdiff.git<br><b>$</b> cd paperdiff<br><b>$</b> pip install -r requirements.txt</p>
-            <p><span># Compare two versions</span><br><b>$</b> python -m pdfdiff old.pdf new.pdf</p>
-          </div>
-          <div class="terminal-footer">TEXT MODE BY DEFAULT <span>↗</span></div>
-        </div>
-      </div>
-      <div class="wrap modes"><p><strong>TEXT MODE</strong> For reflowed or re-typeset papers. <strong>VISUAL MODE</strong> For same-layout revisions, including changes to figures and formulas. Use <code>--mode visual</code>.</p></div>
-    </section>
+    <div class="wrapper">
+      <h2 id="usage">Usage</h2>
+      <p>pdfdiff is a Python program that runs locally and writes a self-contained HTML report.</p>
+<pre><code>git clone https://github.com/sebawild/paperdiff.git
+cd paperdiff
+pip install -r requirements.txt
+python -m pdfdiff old.pdf new.pdf                  # text mode (default)
+python -m pdfdiff old.pdf new.pdf --mode visual</code></pre>
+
+      <dl class="modes">
+        <dt>Text mode</dt>
+        <dd>Aligns paragraphs by their extracted text; independent of layout.
+            For re-typeset versions, e.g., preprint vs. published paper.</dd>
+        <dt>Visual mode</dt>
+        <dd>Compares the paragraph pictures pixel-wise.
+            For revisions with the same layout, e.g., arXiv v1 vs. v2;
+            also catches changed figures and formulas.</dd>
+      </dl>
+      <p>
+        All thresholds are command-line flags; the
+        <a href="https://github.com/sebawild/paperdiff#readme">README</a>
+        explains how segmentation and alignment work and lists the options.
+      </p>
+    </div>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark">p<span>.</span></span> pdfdiff</a><p>Made for the details that matter.</p><a href="https://github.com/sebawild/paperdiff">GitHub ↗</a></div>
+    <div class="wrapper">
+      <p>
+        pdfdiff by <a href="https://www.wild-inter.net/">Sebastian Wild</a>,
+        created with Claude
+        <span aria-hidden="true">⋅</span>
+        <a href="https://github.com/sebawild/paperdiff">GitHub</a>
+        <span aria-hidden="true">⋅</span>
+        MIT License
+      </p>
+    </div>
   </footer>
 </body>
 </html>
